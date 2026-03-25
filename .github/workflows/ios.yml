@@ -1,0 +1,32 @@
+name: iOS
+
+on:
+  push:
+    paths:
+      - "ios/**"
+      - ".tools/XcodeGen/**"
+      - "package.json"
+      - ".github/workflows/ios.yml"
+  pull_request:
+    paths:
+      - "ios/**"
+      - ".tools/XcodeGen/**"
+      - "package.json"
+      - ".github/workflows/ios.yml"
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install
+      - run: swift run --package-path .tools/XcodeGen xcodegen generate --spec ios/project.yml
+      - name: Pick simulator
+        run: |
+          DEVICE=$(xcrun simctl list devices available | awk -F '[()]' '/iPhone/ {print $1; exit}' | xargs)
+          echo "IOS_SIMULATOR_DEVICE=$DEVICE" >> "$GITHUB_ENV"
+      - run: xcodebuild -project ios/Sofram.xcodeproj -scheme Sofram -destination "platform=iOS Simulator,name=${IOS_SIMULATOR_DEVICE}" test

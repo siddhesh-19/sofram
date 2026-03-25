@@ -1,0 +1,123 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ guests · %@-%@ min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ guests · %2$@-%3$@ min"
+          }
+        }
+      }
+    },
+    "A reservation platform for diners, staff, and admins." : {
+
+    },
+    "Admin: admin@sofram.app / AdminPass123!" : {
+
+    },
+    "auth.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofram"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Sofram"
+          }
+        }
+      }
+    },
+    "Cancellation window: %@h" : {
+
+    },
+    "Diner: diner@sofram.app / DinerPass123!" : {
+
+    },
+    "discover.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discover"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Kesfet"
+          }
+        }
+      }
+    },
+    "Guest reference: %@" : {
+
+    },
+    "reservations.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reservations"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Rezervasyonlar"
+          }
+        }
+      }
+    },
+    "Search live availability, hold the right table, and keep a clean operational view for the floor." : {
+
+    },
+    "Seeded accounts" : {
+
+    },
+    "Staff: host@sofram.app / StaffPass123!" : {
+
+    },
+    "Status: %@" : {
+
+    },
+    "This slot requires a deposit." : {
+
+    },
+    "Tonight, properly paced." : {
+
+    },
+    "Verified diner reviews" : {
+
+    }
+  },
+  "version" : "1.0"
+}

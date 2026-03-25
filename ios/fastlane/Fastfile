@@ -1,0 +1,18 @@
+default_platform(:ios)
+
+platform :ios do
+  desc "Run simulator tests"
+  lane :tests do
+    sh("xcodebuild -project ios/Sofram.xcodeproj -scheme Sofram -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.3.1' test")
+  end
+
+  desc "Build the app for simulator verification"
+  lane :build do
+    sh("xcodebuild -project ios/Sofram.xcodeproj -scheme Sofram -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.3.1' build")
+  end
+
+  desc "Placeholder lane for TestFlight distribution"
+  lane :upload_to_testflight do
+    UI.user_error!("Configure App Store Connect credentials and bundle identifiers before enabling TestFlight uploads.")
+  end
+end

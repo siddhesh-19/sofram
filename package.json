@@ -1,0 +1,18 @@
+{
+  "name": "sofram",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "server"
+  ],
+  "scripts": {
+    "server:dev": "npm run dev --workspace server",
+    "server:build": "npm run build --workspace server",
+    "server:test": "npm run test --workspace server",
+    "server:migrate": "npm run migrate --workspace server",
+    "server:seed": "npm run seed --workspace server",
+    "ios:generate": "swift run --package-path .tools/XcodeGen xcodegen generate --spec ios/project.yml",
+    "ios:build": "cd ios && xcodebuild -project Sofram.xcodeproj -scheme Sofram -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.3.1' build",
+    "ios:test": "cd ios && xcodebuild -project Sofram.xcodeproj -scheme Sofram -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.3.1' test"
+  }
+}

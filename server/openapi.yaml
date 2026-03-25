@@ -1,0 +1,376 @@
+openapi: 3.1.0
+info:
+  title: Sofram API
+  version: 0.1.0
+  description: Reservation marketplace API for diner, staff, and admin clients.
+servers:
+  - url: http://localhost:4000
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: OK
+  /v1/auth/login:
+    post:
+      summary: Login with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Session issued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionResponse"
+  /v1/auth/register:
+    post:
+      summary: Register a diner account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "201":
+          description: Session issued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionResponse"
+  /v1/restaurants:
+    get:
+      summary: List restaurants
+      parameters:
+        - in: query
+          name: query
+          schema:
+            type: string
+        - in: query
+          name: date
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: party_size
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Restaurant summaries
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  restaurants:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/RestaurantSummary"
+  /v1/restaurants/{id}:
+    get:
+      summary: Restaurant detail
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Restaurant detail
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  restaurant:
+                    $ref: "#/components/schemas/RestaurantDetail"
+  /v1/restaurants/{id}/availability:
+    get:
+      summary: Availability by date and party size
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: query
+          name: date
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: party_size
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Time slots
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AvailabilityResponse"
+  /v1/reservations:
+    get:
+      summary: List current user's reservations
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Reservation list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reservations:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Reservation"
+    post:
+      summary: Create reservation
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateReservationRequest"
+      responses:
+        "201":
+          description: Reservation created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateReservationResponse"
+        "409":
+          description: Slot unavailable
+  /v1/reservations/{id}/cancel:
+    post:
+      summary: Cancel reservation
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Reservation canceled
+  /v1/restaurant_portal/shifts/today:
+    get:
+      summary: Today's shift snapshot
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Staff shift snapshot
+  /v1/admin/restaurants:
+    get:
+      summary: List pending restaurants
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [pending]
+      responses:
+        "200":
+          description: Admin restaurants list
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+    RegisterRequest:
+      type: object
+      required: [email, password, displayName]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+        displayName:
+          type: string
+    SessionResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        user:
+          $ref: "#/components/schemas/User"
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        displayName:
+          type: string
+        locale:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+        restaurantMemberships:
+          type: array
+          items:
+            type: object
+            properties:
+              restaurantId:
+                type: string
+              restaurantName:
+                type: string
+              role:
+                type: string
+    RestaurantSummary:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        priceBand:
+          type: string
+        cuisineTags:
+          type: array
+          items:
+            type: string
+        nextAvailableTimes:
+          type: array
+          items:
+            type: string
+    RestaurantDetail:
+      allOf:
+        - $ref: "#/components/schemas/RestaurantSummary"
+        - type: object
+          properties:
+            timezone:
+              type: string
+            description:
+              type: string
+            policy:
+              $ref: "#/components/schemas/BookingPolicy"
+    BookingPolicy:
+      type: object
+      properties:
+        cancellationWindowMinutes:
+          type: integer
+        requiresDeposit:
+          type: boolean
+        depositAmountMinor:
+          type: integer
+        currency:
+          type: string
+    AvailabilityResponse:
+      type: object
+      properties:
+        date:
+          type: string
+        partySize:
+          type: integer
+        timezone:
+          type: string
+        slots:
+          type: array
+          items:
+            type: object
+            properties:
+              startAt:
+                type: string
+                format: date-time
+              label:
+                type: string
+              available:
+                type: boolean
+              remainingCovers:
+                type: integer
+              depositRequired:
+                type: boolean
+    CreateReservationRequest:
+      type: object
+      required: [restaurantId, partySize, startAt]
+      properties:
+        restaurantId:
+          type: string
+          format: uuid
+        partySize:
+          type: integer
+        startAt:
+          type: string
+          format: date-time
+        specialRequests:
+          type: string
+    CreateReservationResponse:
+      type: object
+      properties:
+        reservation:
+          $ref: "#/components/schemas/Reservation"
+        paymentIntent:
+          type: object
+          nullable: true
+          properties:
+            provider:
+              type: string
+            externalId:
+              type: string
+              nullable: true
+            status:
+              type: string
+    Reservation:
+      type: object
+      properties:
+        id:
+          type: string
+        restaurantId:
+          type: string
+        restaurantName:
+          type: string
+        partySize:
+          type: integer
+        startAt:
+          type: string
+          format: date-time
+        endAt:
+          type: string
+          format: date-time
+        status:
+          type: string

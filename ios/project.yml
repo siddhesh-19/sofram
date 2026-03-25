@@ -1,0 +1,50 @@
+name: Sofram
+options:
+  createIntermediateGroups: true
+settings:
+  base:
+    PRODUCT_BUNDLE_IDENTIFIER: ag.sid.cb.sofram
+    MARKETING_VERSION: 1.0
+    CURRENT_PROJECT_VERSION: 1
+    SWIFT_VERSION: 6.0
+    IPHONEOS_DEPLOYMENT_TARGET: 18.0
+    SWIFT_STRICT_CONCURRENCY: minimal
+    GENERATE_INFOPLIST_FILE: NO
+targets:
+  Sofram:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Sofram
+    info:
+      path: Sofram/Info.plist
+    settings:
+      base:
+        PRODUCT_NAME: Sofram
+        INFOPLIST_FILE: Sofram/Info.plist
+        CODE_SIGN_STYLE: Automatic
+    scheme:
+      testTargets:
+        - SoframTests
+        - SoframUITests
+  SoframTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: SoframTests
+    info:
+      path: SoframTests/Info.plist
+    dependencies:
+      - target: Sofram
+  SoframUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: SoframUITests
+    info:
+      path: SoframUITests/Info.plist
+    dependencies:
+      - target: Sofram

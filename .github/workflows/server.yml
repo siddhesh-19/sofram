@@ -1,0 +1,47 @@
+name: Server
+
+on:
+  push:
+    paths:
+      - "server/**"
+      - "package.json"
+      - ".github/workflows/server.yml"
+  pull_request:
+    paths:
+      - "server/**"
+      - "package.json"
+      - ".github/workflows/server.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: sofram
+          POSTGRES_PASSWORD: sofram
+          POSTGRES_DB: sofram
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sofram"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://sofram:sofram@localhost:5432/sofram?schema=public
+      JWT_ACCESS_SECRET: ci-access-secret-123456
+      JWT_REFRESH_SECRET: ci-refresh-secret-123456
+      CLIENT_BASE_URL: http://localhost:5173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install
+      - run: npx prisma generate --schema server/prisma/schema.prisma
+      - run: npx prisma migrate deploy --schema server/prisma/schema.prisma
+      - run: npm run server:test
+      - run: npm run server:build

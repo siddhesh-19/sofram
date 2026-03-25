@@ -1,0 +1,32 @@
+2026-03-25 19:45:45.423 GMT [24222] LOG:  starting PostgreSQL 18.3 (Homebrew) on aarch64-apple-darwin25.2.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit
+2026-03-25 19:45:45.424 GMT [24222] LOG:  listening on IPv6 address "::1", port 55432
+2026-03-25 19:45:45.424 GMT [24222] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-03-25 19:45:45.425 GMT [24222] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55432"
+2026-03-25 19:45:45.429 GMT [24237] LOG:  database system was shut down at 2026-03-25 19:45:45 GMT
+2026-03-25 19:45:45.430 GMT [24222] LOG:  database system is ready to accept connections
+2026-03-25 19:45:55.251 GMT [24279] ERROR:  relation "_prisma_migrations" does not exist at character 126
+2026-03-25 19:45:55.251 GMT [24279] STATEMENT:  SELECT "id", "checksum", "finished_at", "migration_name", "logs", "rolled_back_at", "started_at", "applied_steps_count" FROM "_prisma_migrations" ORDER BY "started_at" ASC
+2026-03-25 19:45:55.319 GMT [24235] LOG:  checkpoint starting: immediate force wait
+2026-03-25 19:45:55.359 GMT [24235] LOG:  checkpoint complete: wrote 955 buffers (5.8%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.033 s, sync=0.007 s, total=0.040 s; sync files=303, longest=0.001 s, average=0.001 s; distance=8881 kB, estimate=8881 kB; lsn=0/2037670, redo lsn=0/2037618
+2026-03-25 19:45:55.447 GMT [24235] LOG:  checkpoint starting: immediate force wait
+2026-03-25 19:45:55.448 GMT [24235] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.001 s; sync files=4, longest=0.001 s, average=0.001 s; distance=4442 kB, estimate=8437 kB; lsn=0/248DEC0, redo lsn=0/248DE68
+2026-03-25 19:47:11.488 GMT [24496] ERROR:  table "_prisma_migrations" does not exist
+2026-03-25 19:47:11.488 GMT [24496] STATEMENT:  DROP TABLE _prisma_migrations
+2026-03-25 19:47:13.324 GMT [24570] ERROR:  table "_prisma_migrations" does not exist
+2026-03-25 19:47:13.324 GMT [24570] STATEMENT:  DROP TABLE _prisma_migrations
+2026-03-25 19:50:55.448 GMT [24235] LOG:  checkpoint starting: time
+2026-03-25 19:51:38.966 GMT [24235] LOG:  checkpoint complete: wrote 430 buffers (2.6%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=43.501 s, sync=0.013 s, total=43.519 s; sync files=377, longest=0.001 s, average=0.001 s; distance=3767 kB, estimate=7970 kB; lsn=0/283BB50, redo lsn=0/283BAC0
+2026-03-25 20:04:33.500 GMT [28262] ERROR:  table "_prisma_migrations" does not exist
+2026-03-25 20:04:33.500 GMT [28262] STATEMENT:  DROP TABLE _prisma_migrations
+2026-03-25 20:04:35.176 GMT [28335] ERROR:  table "_prisma_migrations" does not exist
+2026-03-25 20:04:35.176 GMT [28335] STATEMENT:  DROP TABLE _prisma_migrations
+2026-03-25 20:05:55.964 GMT [24235] LOG:  checkpoint starting: time
+2026-03-25 20:06:34.503 GMT [24235] LOG:  checkpoint complete: wrote 382 buffers (2.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=38.517 s, sync=0.012 s, total=38.540 s; sync files=267, longest=0.001 s, average=0.001 s; distance=3040 kB, estimate=7477 kB; lsn=0/2B33C38, redo lsn=0/2B33BA8
+2026-03-25 20:11:32.849 GMT [30717] FATAL:  lock file "postmaster.pid" already exists
+2026-03-25 20:11:32.849 GMT [30717] HINT:  Is another postmaster (PID 24222) running in data directory "/Users/cb.sid.ag/Projects/sofram/.postgres"?
+2026-03-25 20:11:33.047 GMT [30719] ERROR:  database "sofram" already exists
+2026-03-25 20:11:33.047 GMT [30719] STATEMENT:  CREATE DATABASE sofram;
+2026-03-25 20:15:55.530 GMT [24235] LOG:  checkpoint starting: time
+2026-03-25 20:16:00.914 GMT [24235] LOG:  checkpoint complete: wrote 53 buffers (0.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.380 s, sync=0.003 s, total=5.385 s; sync files=54, longest=0.001 s, average=0.001 s; distance=36 kB, estimate=6733 kB; lsn=0/2B3CE70, redo lsn=0/2B3CDE0
+2026-03-25 20:20:55.924 GMT [24235] LOG:  checkpoint starting: time
+2026-03-25 20:20:56.231 GMT [24235] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.305 s, sync=0.001 s, total=0.309 s; sync files=4, longest=0.001 s, average=0.001 s; distance=2 kB, estimate=6060 kB; lsn=0/2B3D950, redo lsn=0/2B3D8F8
